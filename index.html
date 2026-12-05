@@ -1,0 +1,2248 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>KodMashq — JS & TS mashqlari</title>
+    <style>
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --b: #1f2937;
+        --t: #e2e8f0;
+        --m: #94a3b8;
+        --a: #6366f1;
+        --g: #34d399;
+        --r: #fb7185;
+        --y: #fbbf24;
+        --bl: #60a5fa;
+        --ed: #0d1424;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        color-scheme: dark;
+      }
+      :root[data-theme="light"] {
+        --bg: #f8fafc;
+        --card: #fff;
+        --b: #e2e8f0;
+        --t: #0f172a;
+        --m: #64748b;
+        --a: #4f46e5;
+        --g: #059669;
+        --r: #e11d48;
+        --y: #b45309;
+        --bl: #2563eb;
+        --ed: #fff;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        background: var(--bg);
+        color: var(--t);
+        font:
+          15px/1.6 Inter,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 18px;
+        background: var(--card);
+        border-bottom: 1px solid var(--b);
+      }
+      .logo {
+        font-weight: 800;
+        font-size: 18px;
+        margin-right: auto;
+      }
+      .logo span {
+        color: var(--a);
+      }
+      .stat {
+        color: var(--m);
+        font-size: 13px;
+        display: flex;
+        gap: 14px;
+      }
+      .stat b {
+        color: var(--t);
+      }
+      button {
+        background: var(--card);
+        color: var(--t);
+        border: 1px solid var(--b);
+        border-radius: 8px;
+        padding: 6px 12px;
+        cursor: pointer;
+        font: inherit;
+        font-size: 13px;
+      }
+      button:hover {
+        border-color: var(--a);
+      }
+      button.pr {
+        background: var(--a);
+        border-color: var(--a);
+        color: #fff;
+        font-weight: 600;
+      }
+      button.dn {
+        color: var(--r);
+      }
+      input,
+      select {
+        background: var(--bg);
+        color: var(--t);
+        border: 1px solid var(--b);
+        border-radius: 8px;
+        padding: 7px 10px;
+        font: inherit;
+        font-size: 14px;
+        min-width: 0;
+      }
+      .app {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        min-height: 0;
+      }
+      aside {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        background: var(--card);
+        border-right: 1px solid var(--b);
+      }
+      .tools {
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      #list {
+        flex: 1;
+        overflow: auto;
+        padding: 0 8px 8px;
+      }
+      .it {
+        display: grid;
+        grid-template-columns: 26px 1fr;
+        padding: 8px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .it:hover {
+        background: var(--bg);
+      }
+      .it.on {
+        background: color-mix(in srgb, var(--a) 16%, transparent);
+      }
+      .bg {
+        grid-column: 2;
+        display: flex;
+        gap: 6px;
+        margin-top: 2px;
+      }
+      .lv {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 1px 9px;
+        border-radius: 99px;
+        background: color-mix(in srgb, currentColor 14%, transparent);
+      }
+      .l0 {
+        color: var(--g);
+      }
+      .l1 {
+        color: var(--bl);
+      }
+      .l2 {
+        color: var(--y);
+      }
+      .l3 {
+        color: var(--r);
+      }
+      .cat {
+        font-size: 11px;
+        color: var(--m);
+        border: 1px solid var(--b);
+        border-radius: 6px;
+        padding: 0 6px;
+      }
+      .ft {
+        padding: 10px 12px;
+        border-top: 1px solid var(--b);
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      main {
+        overflow: auto;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-width: 0;
+      }
+      #desc,
+      .ec {
+        background: var(--card);
+        border: 1px solid var(--b);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      main > * {
+        flex-shrink: 0;
+      }
+      .ec {
+        padding: 0;
+        overflow: visible;
+        border-color: var(--a);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--a) 16%, transparent);
+      }
+      .wl {
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .lbl {
+        font-weight: 700;
+        font-size: 14px;
+        margin: 2px 4px -6px;
+      }
+      #desc h2 {
+        margin: 0 0 6px;
+        font-size: 22px;
+      }
+      #desc p {
+        margin: 10px 0;
+      }
+      .ex {
+        background: var(--bg);
+        border: 1px solid var(--b);
+        border-radius: 8px;
+        padding: 10px;
+        font:
+          13px/1.6 ui-monospace,
+          Consolas,
+          monospace;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      details {
+        margin-top: 10px;
+        color: var(--y);
+      }
+      summary {
+        cursor: pointer;
+      }
+      details p {
+        color: var(--t);
+      }
+      .sol {
+        color: var(--g);
+        font-size: 13px;
+        margin-left: 6px;
+      }
+      .bt {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--b);
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--card);
+        border-radius: 14px 14px 0 0;
+      }
+      #ttl {
+        margin-right: auto;
+        font-size: 13px;
+        color: var(--m);
+      }
+      .ed {
+        display: flex;
+        height: 340px;
+        background: var(--ed);
+        border-radius: 0 0 14px 14px;
+        overflow: hidden;
+      }
+      #ln {
+        width: 46px;
+        padding: 14px 8px;
+        text-align: right;
+        color: var(--m);
+        overflow: hidden;
+        font:
+          14px/1.7 ui-monospace,
+          Consolas,
+          monospace;
+        white-space: pre;
+        user-select: none;
+        opacity: 0.7;
+        background: var(--bg);
+      }
+      #code {
+        flex: 1;
+        resize: none;
+        border: 0;
+        outline: 0;
+        background: var(--ed);
+        color: var(--t);
+        padding: 14px;
+        font:
+          14px/1.7 ui-monospace,
+          Consolas,
+          monospace;
+        tab-size: 2;
+        white-space: pre;
+        overflow: auto;
+      }
+      #out {
+        background: var(--ed);
+        border: 1px solid var(--b);
+        border-radius: 14px;
+        padding: 12px 16px;
+        min-height: 150px;
+        font:
+          13px/1.6 ui-monospace,
+          Consolas,
+          monospace;
+      }
+      #out div {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .err {
+        color: var(--r);
+      }
+      .ok {
+        color: var(--g);
+      }
+      .mu {
+        color: var(--m);
+      }
+      #md {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #0009;
+        z-index: 50;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+      }
+      #md.on {
+        display: flex;
+      }
+      .box {
+        background: var(--card);
+        border: 1px solid var(--b);
+        border-radius: 14px;
+        padding: 16px;
+        max-width: 640px;
+        width: 100%;
+        max-height: 90vh;
+        overflow: auto;
+      }
+      .box h3 {
+        margin: 0 0 8px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .fm {
+        display: grid;
+        gap: 6px;
+      }
+      .fm input,
+      .fm select,
+      .box > input {
+        width: 100%;
+      }
+      textarea.fa {
+        background: var(--bg);
+        color: var(--t);
+        border: 1px solid var(--b);
+        border-radius: 8px;
+        padding: 6px;
+        font:
+          12px ui-monospace,
+          Consolas,
+          monospace;
+        min-height: 56px;
+        width: 100%;
+      }
+      .al {
+        max-height: 28vh;
+        overflow: auto;
+      }
+      .ar {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        padding: 3px 0;
+        border-top: 1px solid var(--b);
+      }
+      .at {
+        flex: 1;
+      }
+      #dot {
+        position: fixed;
+        left: 6px;
+        bottom: 6px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        opacity: 0.04;
+        z-index: 5;
+        background: var(--m);
+      }
+      @media (max-width: 860px) {
+        .app {
+          display: block;
+          overflow: auto;
+        }
+        aside {
+          height: 42vh;
+          border-right: 0;
+          border-bottom: 1px solid var(--b);
+        }
+        main {
+          overflow: visible;
+          padding: 12px;
+        }
+        .ed {
+          height: 240px;
+        }
+      }
+      #au {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+      }
+      #au .box {
+        max-width: 380px;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+      }
+      .tabs button {
+        flex: 1;
+      }
+      #me {
+        font-size: 13px;
+        color: var(--m);
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="logo">Kod<span>Mashq</span></div>
+      <div class="stat">
+        <span><span data-i="solved"></span> <b id="sv">0</b></span
+        ><span><span data-i="xp"></span> <b id="xp">0</b></span>
+      </div>
+      <span hidden
+        ><span data-i="rank"></span><b id="rank"></b><b id="day"></b
+        ><i id="db"></i><span data-i="today"></span
+      ></span>
+      <span id="me"></span><button id="lbb" data-i="lb"></button
+      ><button id="lg"></button><button id="th"></button>
+    </header>
+    <div class="app">
+      <aside>
+        <div class="tools">
+          <input id="q" data-p="search" /><select id="fl">
+            <option value="-1" data-i="all"></option>
+            <option value="0" data-i="l0"></option>
+            <option value="1" data-i="l1"></option>
+            <option value="2" data-i="l2"></option>
+            <option value="3" data-i="l3"></option>
+          </select>
+        </div>
+        <div id="list"></div>
+        <div class="ft">
+          <button class="dn" id="rall" data-i="rall"></button
+          ><button id="lo" data-i="lo"></button
+          ><button class="dn" id="dp" data-i="dp"></button>
+        </div>
+      </aside>
+      <main>
+        <div id="desc"></div>
+        <div class="ec">
+          <div class="bt">
+            <span class="wl" data-i="write"></span><b id="ttl"></b
+            ><button id="rs" data-i="rs"></button
+            ><button class="pr" id="run" data-i="run"></button>
+          </div>
+          <div class="ed">
+            <div id="ln">1</div>
+            <textarea
+              id="code"
+              spellcheck="false"
+              autocapitalize="off"
+            ></textarea>
+          </div>
+        </div>
+        <div class="lbl" data-i="res"></div>
+        <div id="out"></div>
+      </main>
+    </div>
+    <div id="dot"></div>
+    <script>
+      // ====== SUPABASE SOZLAMASI: o'zingizning qiymatlaringizni qo'ying ======
+      const SB_URL = "PASTE_SUPABASE_URL_HERE",
+        SB_KEY = "PASTE_ANON_PUBLIC_KEY_HERE";
+      let SH = { add: [], ed: {}, del: [] },
+        ISADM = false;
+      const LV = ["Boshlang'ich", "O'rta", "Yuqori", "Senior"],
+        XPV = [10, 20, 30, 40];
+      const P = [];
+      let n = 0;
+      function E(l, c, t, sig, d, h, ts) {
+        P.push({
+          id: ++n,
+          l,
+          c,
+          t,
+          sig,
+          d,
+          h,
+          ts,
+          n: sig.split(/[(<]/)[0].trim(),
+          s:
+            "function " +
+            sig +
+            " {\n  // ⬇️ Kodingizni shu yerga yozing (funksiya ichiga)\n  \n}\n" +
+            (c == "JS"
+              ? "\nconsole.log(" + sig.split(/[(<]/)[0].trim() + "());"
+              : ""),
+        });
+      }
+      // ===== BOSHLANG'ICH =====
+      E(
+        0,
+        "JS",
+        "Ikki son yig'indisi",
+        "sum(a, b)",
+        "Ikkita sonni qo'shib natijani qaytaring.",
+        "+ operatoridan foydalaning.",
+        [
+          [[1, 2], 3],
+          [[-1, 1], 0],
+          [[5, 5], 10],
+        ],
+      );
+      E(
+        0,
+        "JS",
+        "Juft yoki toq",
+        "isEven(n)",
+        "n juft bo'lsa true, aks holda false qaytaring.",
+        "n % 2 === 0",
+        [
+          [[2], true],
+          [[3], false],
+          [[0], true],
+        ],
+      );
+      E(
+        0,
+        "JS",
+        "Birinchi harfni katta qilish",
+        "cap(s)",
+        "So'zning birinchi harfini katta harfga aylantiring.",
+        "s[0].toUpperCase() + s.slice(1)",
+        [
+          [["salom"], "Salom"],
+          [["x"], "X"],
+          [["javaScript"], "JavaScript"],
+        ],
+      );
+      E(
+        0,
+        "JS",
+        "Massivdagi eng katta son",
+        "maxOf(arr)",
+        "Massivdagi eng katta sonni qaytaring.",
+        "Math.max(...arr)",
+        [
+          [[[1, 5, 3]], 5],
+          [[[-4, -2, -9]], -2],
+          [[[7]], 7],
+        ],
+      );
+      E(
+        0,
+        "JS",
+        "Satrni teskari qilish",
+        "rev(s)",
+        "Satrni teskari tartibda qaytaring.",
+        "split → reverse → join",
+        [
+          [["abc"], "cba"],
+          [["salom"], "molas"],
+          [[""], ""],
+        ],
+      );
+      E(
+        0,
+        "JS",
+        "Faktorial",
+        "fact(n)",
+        "n! ni hisoblang (0! = 1).",
+        "Sikl yoki rekursiya ishlating.",
+        [
+          [[5], 120],
+          [[0], 1],
+          [[3], 6],
+        ],
+      );
+      E(
+        0,
+        "JS",
+        "FizzBuzz",
+        "fizz(n)",
+        "3 ga bo'linsa 'Fizz', 5 ga bo'linsa 'Buzz', ikkalasiga bo'linsa 'FizzBuzz', aks holda sonni satr ko'rinishida qaytaring.",
+        "Avval 15 ga tekshiring.",
+        [
+          [[3], "Fizz"],
+          [[10], "Buzz"],
+          [[15], "FizzBuzz"],
+          [[7], "7"],
+        ],
+      );
+      E(
+        0,
+        "JS",
+        "Unli harflar soni",
+        "vowels(s)",
+        "Satrdagi unli harflar (a,e,i,o,u) sonini qaytaring.",
+        "s.match(/[aeiou]/gi) || []",
+        [
+          [["hello"], 2],
+          [["sky"], 0],
+          [["AEIOU"], 5],
+        ],
+      );
+      E(
+        0,
+        "JS",
+        "Massiv yig'indisi",
+        "sumArr(a)",
+        "Massiv elementlari yig'indisini qaytaring.",
+        "reduce((x, y) => x + y, 0)",
+        [
+          [[[1, 2, 3]], 6],
+          [[[]], 0],
+          [[[10, -5]], 5],
+        ],
+      );
+      E(
+        0,
+        "JS",
+        "Palindrom",
+        "isPal(s)",
+        "Satr palindrom (oldidan va orqasidan bir xil) bo'lsa true qaytaring.",
+        "Satrni teskari qilib solishtiring.",
+        [
+          [["level"], true],
+          [["abc"], false],
+          [["a"], true],
+        ],
+      );
+      // ===== O'RTA =====
+      E(
+        1,
+        "JS",
+        "Fibonachchi (rekursiya)",
+        "fib(n)",
+        "n-chi Fibonachchi sonini qaytaring (fib(0)=0, fib(1)=1).",
+        "fib(n-1) + fib(n-2)",
+        [
+          [[0], 0],
+          [[1], 1],
+          [[10], 55],
+        ],
+      );
+      E(
+        1,
+        "JS",
+        "Closure: hisoblagich",
+        "counterSeq(k)",
+        "Ichida count o'zgaruvchisi bor closure (makeCounter) yarating va uni k marta chaqirib, natijalar massivini qaytaring.",
+        "Ichki funksiya count ni eslab qoladi.",
+        [
+          [[3], [1, 2, 3]],
+          [[0], []],
+          [[1], [1]],
+        ],
+      );
+      E(
+        1,
+        "JS",
+        "Anagramma",
+        "isAnagram(a, b)",
+        "Ikki so'z bir xil harflardan iborat bo'lsa true qaytaring.",
+        "Harflarni saralab solishtiring.",
+        [
+          [["listen", "silent"], true],
+          [["abc", "abd"], false],
+          [["aab", "aba"], true],
+        ],
+      );
+      E(
+        1,
+        "JS",
+        "Elementlarni sanash",
+        "countBy(arr)",
+        "Har bir element necha marta uchrashini obyekt ko'rinishida qaytaring.",
+        "reduce bilan obyekt to'plang.",
+        [
+          [[["a", "b", "a"]], { a: 2, b: 1 }],
+          [[[]], {}],
+          [[["x", "x", "x"]], { x: 3 }],
+        ],
+      );
+      E(
+        1,
+        "JS",
+        "Massivni tekislash",
+        "flat(arr)",
+        "Ichma-ich joylashgan massivni bitta tekis massivga aylantiring.",
+        "Rekursiya yoki arr.flat(Infinity).",
+        [
+          [[[1, [2, [3]]]], [1, 2, 3]],
+          [[[]], []],
+          [[[[1], [2]]], [1, 2]],
+        ],
+      );
+      E(
+        1,
+        "JS",
+        "Email tekshirish (Regex)",
+        "isEmail(s)",
+        "Oddiy email formatini regex bilan tekshiring (nom@domen.zona).",
+        "/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/",
+        [
+          [["a@b.com"], true],
+          [["abc"], false],
+          [["a@b"], false],
+        ],
+      );
+      E(
+        1,
+        "JS",
+        "Kunlar farqi (Date)",
+        "daysBetween(a, b)",
+        "'YYYY-MM-DD' formatidagi ikki sana orasidagi kunlar sonini qaytaring.",
+        "(new Date(b) - new Date(a)) / 864e5",
+        [
+          [["2024-01-01", "2024-01-10"], 9],
+          [["2024-02-28", "2024-03-01"], 2],
+          [["2024-05-05", "2024-05-05"], 0],
+        ],
+      );
+      E(
+        1,
+        "JS",
+        "Binary search",
+        "bs(arr, t)",
+        "Saralangan massivda t ning indeksini toping, yo'q bo'lsa -1.",
+        "lo, hi, mid — oraliqni yarmiga qisqartiring.",
+        [
+          [[[1, 3, 5, 7, 9], 7], 3],
+          [[[1, 3, 5], 4], -1],
+          [[[], 1], -1],
+        ],
+      );
+      E(
+        1,
+        "JS",
+        "Takrorlarni olib tashlash",
+        "uniq(arr)",
+        "Massivdan takroriy elementlarni olib tashlang (tartibni saqlang).",
+        "[...new Set(arr)]",
+        [
+          [[[1, 2, 2, 3, 1]], [1, 2, 3]],
+          [[[]], []],
+          [[["a", "a"]], ["a"]],
+        ],
+      );
+      E(
+        1,
+        "JS",
+        "Two Sum",
+        "twoSum(arr, t)",
+        "Yig'indisi t ga teng ikki elementning indekslarini [i, j] ko'rinishida qaytaring.",
+        "Map da kerakli juftni qidiring.",
+        [
+          [
+            [[2, 7, 11, 15], 9],
+            [0, 1],
+          ],
+          [
+            [[3, 2, 4], 6],
+            [1, 2],
+          ],
+          [
+            [[3, 3], 6],
+            [0, 1],
+          ],
+        ],
+      );
+      // ===== YUQORI =====
+      E(
+        2,
+        "JS",
+        "Promise: kechikish",
+        "wait(ms, v)",
+        "ms millisekunddan keyin v qiymat bilan resolve bo'ladigan Promise qaytaring.",
+        "new Promise(res => setTimeout(() => res(v), ms))",
+        [
+          [[10, "ok"], "ok"],
+          [[0, 5], 5],
+          [[5, null], null],
+        ],
+      );
+      E(
+        2,
+        "JS",
+        "Memoization (Fibonachchi)",
+        "fibMemo(n)",
+        "Natijalarni keshlab, katta n uchun tez ishlaydigan Fibonachchi yozing.",
+        "Map yoki obyektda oldingi natijalarni saqlang.",
+        [
+          [[50], 12586269025],
+          [[1], 1],
+          [[80], 23416728348467684],
+        ],
+      );
+      E(
+        2,
+        "JS",
+        "Qavslar balansi (Stack)",
+        "isBalanced(s)",
+        "(), [], {} qavslari to'g'ri joylashgan bo'lsa true qaytaring.",
+        "Stack: ochuvchini push, yopuvchida pop.",
+        [
+          [["({[]})"], true],
+          [["(]"], false],
+          [["(("], false],
+        ],
+      );
+      E(
+        2,
+        "JS",
+        "Deep Clone",
+        "cloneDeep(o)",
+        "Obyektning chuqur nusxasini qaytaring.",
+        "Rekursiya: massiv va obyektlarni alohida ko'chiring.",
+        [
+          [[{ a: 1, b: { c: [1, 2] } }], { a: 1, b: { c: [1, 2] } }],
+          [[[1, [2]]], [1, [2]]],
+          [[5], 5],
+        ],
+      );
+      E(
+        2,
+        "JS",
+        "Bog'langan ro'yxatni teskari qilish",
+        "reverseList(arr)",
+        "Massivdan bog'langan ro'yxat (Linked List) tuzing, uni teskari qiling va massivga qaytaring.",
+        "prev, cur, next ko'rsatkichlari.",
+        [
+          [[[1, 2, 3]], [3, 2, 1]],
+          [[[]], []],
+          [[[7]], [7]],
+        ],
+      );
+      E(
+        2,
+        "JS",
+        "Retry (async)",
+        "retry(fn, n)",
+        "Async fn xato bersa, eng ko'pi bilan n marta qayta urining va natijani qaytaring.",
+        "Sikl ichida try/catch va await.",
+        [
+          [
+            [
+              (() => {
+                let c = 0;
+                return async () => {
+                  if (++c < 3) throw 1;
+                  return "ok";
+                };
+              })(),
+              5,
+            ],
+            "ok",
+          ],
+          [[async () => 7, 1], 7],
+          [
+            [
+              (() => {
+                let c = 0;
+                return async () => {
+                  if (++c < 2) throw 1;
+                  return c;
+                };
+              })(),
+              3,
+            ],
+            2,
+          ],
+        ],
+      );
+      E(
+        2,
+        "JS",
+        "Pipe (funksiyalar zanjiri)",
+        "pipe(fns, x)",
+        "x ni funksiyalar ro'yxatidan chapdan o'ngga ketma-ket o'tkazing.",
+        "fns.reduce((v, f) => f(v), x)",
+        [
+          [[[(a) => a + 1, (a) => a * 2], 3], 8],
+          [[[], 5], 5],
+          [[[(a) => a + "!"], "hi"], "hi!"],
+        ],
+      );
+      E(
+        2,
+        "JS",
+        "Massivni bo'laklash (chunk)",
+        "chunk(arr, n)",
+        "Massivni uzunligi n bo'lgan kichik massivlarga bo'ling.",
+        "slice(i, i + n) bilan sikl.",
+        [
+          [
+            [[1, 2, 3, 4, 5], 2],
+            [[1, 2], [3, 4], [5]],
+          ],
+          [[[], 3], []],
+          [[[1, 2], 5], [[1, 2]]],
+        ],
+      );
+      // ===== SENIOR & TS =====
+      E(
+        3,
+        "JS",
+        "EventEmitter (once)",
+        "onceCount(times)",
+        "on/once/emit/off metodlari bor EventEmitter yarating. once bilan ro'yxatdan o'tgan handler 'x' hodisasi times marta chaqirilganda necha marta ishlashini qaytaring.",
+        "once: ishlagandan keyin off qiling.",
+        [
+          [[3], 1],
+          [[0], 0],
+          [[1], 1],
+        ],
+      );
+      E(
+        3,
+        "JS",
+        "Promise.all polyfill",
+        "promiseAll(arr)",
+        "Promise.all ni o'zingiz yozing: barcha qiymatlar massivini (tartibni saqlab) qaytaring.",
+        "Har bir elementni Promise.resolve bilan o'rang, hisoblagich yuriting.",
+        [
+          [[[Promise.resolve(1), 2, Promise.resolve(3)]], [1, 2, 3]],
+          [[[]], []],
+          [[[Promise.resolve("a")]], ["a"]],
+        ],
+      );
+      E(
+        3,
+        "JS",
+        "LRU Cache",
+        "lru(cap, ops)",
+        "Sig'imi cap bo'lgan LRU kesh yarating. ops: ['put',k,v] yoki ['get',k]. Barcha get natijalarini (yo'q bo'lsa -1) qaytaring.",
+        "Map kiritish tartibini saqlaydi: delete + set.",
+        [
+          [
+            [
+              2,
+              [
+                ["put", 1, 1],
+                ["put", 2, 2],
+                ["get", 1],
+                ["put", 3, 3],
+                ["get", 2],
+              ],
+            ],
+            [1, -1],
+          ],
+          [
+            [
+              1,
+              [
+                ["put", 1, 1],
+                ["put", 2, 2],
+                ["get", 1],
+                ["get", 2],
+              ],
+            ],
+            [-1, 2],
+          ],
+          [[2, [["get", 9]]], [-1]],
+        ],
+      );
+      E(
+        3,
+        "JS",
+        "Obyektni tekislash (flatten keys)",
+        "flatObj(o)",
+        "Ichma-ich obyektni 'a.b.c' kalitli tekis obyektga aylantiring.",
+        "Rekursiya + prefiks.",
+        [
+          [[{ a: { b: 1 } }], { "a.b": 1 }],
+          [[{ x: 1, y: { z: { w: 2 } } }], { x: 1, "y.z.w": 2 }],
+          [[{}], {}],
+        ],
+      );
+      E(
+        3,
+        "TS",
+        "TS Generics: birinchi element",
+        "first<T>(arr: T[]): T | undefined",
+        "Generic funksiya: massivning birinchi elementini yoki undefined qaytaring.",
+        "arr[0]",
+        [
+          [[[1, 2]], 1],
+          [[["a"]], "a"],
+          [[[]], undefined],
+        ],
+      );
+      E(
+        3,
+        "TS",
+        "TS Type Guard",
+        "isString(x: unknown): x is string",
+        "x satr bo'lsa true qaytaradigan type guard yozing.",
+        "typeof x === 'string'",
+        [
+          [["a"], true],
+          [[1], false],
+          [[null], false],
+        ],
+      );
+      E(
+        3,
+        "TS",
+        "TS: Pick (Utility Types)",
+        "pick<T>(obj: T, keys: string[]): Partial<T>",
+        "Obyektdan faqat keys ro'yxatidagi kalitlarni tanlab yangi obyekt qaytaring.",
+        "for (const k of keys) …",
+        [
+          [[{ a: 1, b: 2, c: 3 }, ["a", "c"]], { a: 1, c: 3 }],
+          [[{ a: 1 }, []], {}],
+          [[{ a: 1 }, ["z"]], {}],
+        ],
+      );
+      E(
+        3,
+        "TS",
+        "TS: groupBy",
+        "groupBy<T>(arr: T[], key: string): Record<string, T[]>",
+        "Massiv obyektlarini key qiymati bo'yicha guruhlang.",
+        "Har bir elementni res[String(item[key])] ga push qiling.",
+        [
+          [
+            [
+              [
+                { t: "a", v: 1 },
+                { t: "b", v: 2 },
+                { t: "a", v: 3 },
+              ],
+              "t",
+            ],
+            {
+              a: [
+                { t: "a", v: 1 },
+                { t: "a", v: 3 },
+              ],
+              b: [{ t: "b", v: 2 }],
+            },
+          ],
+          [[[], "t"], {}],
+          [[[{ k: 1 }], "k"], { 1: [{ k: 1 }] }],
+        ],
+      );
+      // ===== ENGINE =====
+      const $ = (id) => document.getElementById(id);
+      let KEY = "kodmashq_u_",
+        ME = null;
+      let S = {
+          code: {},
+          solved: {},
+          xp: 0,
+          day: { d: "", c: 0 },
+          add: [],
+          ed: {},
+          del: [],
+          lang: "uz",
+          theme: "dark",
+        },
+        LIST = P,
+        cur = P[0];
+      try {
+        const pf = JSON.parse(localStorage.getItem("kodmashq_pref") || "{}");
+        if (pf.lang) S.lang = pf.lang;
+        if (pf.theme) S.theme = pf.theme;
+      } catch (e) {}
+      function save() {
+        try {
+          localStorage.setItem(
+            "kodmashq_pref",
+            JSON.stringify({ lang: S.lang, theme: S.theme }),
+          );
+        } catch (e) {}
+        if (ME) sched();
+      }
+      function rank() {
+        const x = S.xp;
+        return t(x >= 400 ? "r3" : x >= 200 ? "r2" : x >= 80 ? "r1" : "r0");
+      }
+      function head() {
+        const t = new Date().toDateString();
+        if (S.day.d !== t) S.day = { d: t, c: 0 };
+        $("xp").textContent = S.xp;
+        $("rank").textContent = rank();
+        $("day").textContent = Math.min(S.day.c, 3);
+        $("db").style.width = (Math.min(S.day.c, 3) / 3) * 100 + "%";
+        $("sv").textContent = Object.keys(S.solved).length + "/" + LIST.length;
+      }
+      function renderList() {
+        const q = $("q").value.toLowerCase(),
+          f = +$("fl").value;
+        $("list").innerHTML = "";
+        LIST.filter(
+          (p) =>
+            (f < 0 || p.l === f) &&
+            (p.t + " " + (p.te || "")).toLowerCase().includes(q),
+        ).forEach((p) => {
+          const d = document.createElement("div");
+          d.className = "it" + (p === cur ? " on" : "");
+          d.innerHTML =
+            '<span class="mu">' +
+            p.id +
+            '</span><span></span><span class="bg"><span class="lv l' +
+            p.l +
+            '">' +
+            t("l" + p.l) +
+            '</span><span class="cat">' +
+            p.c +
+            "</span></span>";
+          d.children[1].textContent = pt(p) + (S.solved[p.id] ? " ✅" : "");
+          d.onclick = () => {
+            cur = p;
+            load();
+            if (innerWidth < 860)
+              $("ttl").scrollIntoView({ behavior: "smooth" });
+          };
+          $("list").appendChild(d);
+        });
+      }
+      function fmt(v) {
+        if (typeof v === "function") return "ƒ";
+        try {
+          const s = JSON.stringify(v);
+          return s === undefined ? String(v) : s;
+        } catch (e) {
+          return String(v);
+        }
+      }
+      function load() {
+        const p = cur;
+        $("ttl").textContent = p.id + ". " + p.t + " [" + p.c + "]";
+        const t = p.ts[0];
+        $("desc").innerHTML =
+          '<h2></h2><span class="lv l' +
+          p.l +
+          '">' +
+          LV[p.l] +
+          " · +" +
+          XPV[p.l] +
+          ' XP</span> <span class="sol">' +
+          (S.solved[p.id] ? "✅ Yechilgan" : "") +
+          '</span><p></p><div class="ex"></div><details><summary>💡 Maslahat</summary><p></p></details>';
+        const q = $("desc").children;
+        q[0].textContent = p.t;
+        q[3].textContent = p.d;
+        q[4].textContent =
+          "Funksiya: " +
+          p.n +
+          "\nMisol:\n  Kirish: " +
+          t[0].map(fmt).join(", ") +
+          "\n  Chiqish: " +
+          fmt(t[1]);
+        $("desc").querySelector("details p").textContent = p.h;
+        $("code").value = S.code[p.id] ?? p.s;
+        lines();
+        $("out").innerHTML =
+          '<div class="mu">Natijalar shu yerda ko\'rinadi…</div>';
+        renderList();
+      }
+      function lines() {
+        const c = $("code").value.split("\n").length;
+        $("ln").textContent = Array.from({ length: c }, (_, i) => i + 1).join(
+          "\n",
+        );
+      }
+      $("code").addEventListener("input", () => {
+        S.code[cur.id] = $("code").value;
+        save();
+        lines();
+      });
+      $("code").addEventListener(
+        "scroll",
+        () => ($("ln").scrollTop = $("code").scrollTop),
+      );
+      $("code").addEventListener("keydown", (e) => {
+        const t = e.target;
+        if (e.key === "Tab") {
+          e.preventDefault();
+          const s = t.selectionStart;
+          t.setRangeText("  ", s, t.selectionEnd, "end");
+          t.dispatchEvent(new Event("input"));
+        }
+        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          run();
+        }
+      });
+      function strip(s) {
+        s = s.replace(
+          /^\s*(interface\s+\w+[^{]*\{[^}]*\}|type\s+\w+[^=]*=[^;]+;)/gm,
+          "",
+        );
+        s = s.replace(/function\s+(\w+)\s*<[^>(]*>/g, "function $1");
+        s = s.replace(
+          /function\s+(\w+)\s*\(([^)]*)\)\s*(:\s*[^{]+)?\{/g,
+          (m, n, p) =>
+            "function " + n + "(" + p.replace(/\s*\??:\s*[^,]+/g, "") + ") {",
+        );
+        s = s.replace(/\b(const|let|var)\s+(\w+)\s*:\s*[^=;]+(?==)/g, "$1 $2 ");
+        s = s.replace(/\s+as\s+(const|[A-Z]\w*(<[^>]*>)?(\[\])?)/g, "");
+        return s;
+      }
+      function eq(a, b) {
+        try {
+          return a === b || JSON.stringify(a) === JSON.stringify(b);
+        } catch (e) {
+          return false;
+        }
+      }
+      async function run() {
+        const p = cur,
+          o = $("out");
+        o.innerHTML = "";
+        const log = (t, c) => {
+          const d = document.createElement("div");
+          if (c) d.className = c;
+          d.textContent = t;
+          o.appendChild(d);
+          o.scrollTop = o.scrollHeight;
+        };
+        const con = {
+          log: (...a) =>
+            log(
+              "› " +
+                a.map((x) => (typeof x === "string" ? x : fmt(x))).join(" "),
+            ),
+          error: (...a) => log("✖ " + a.map(fmt).join(" "), "err"),
+          warn: (...a) => log("⚠ " + a.map(fmt).join(" ")),
+        };
+        try {
+          const src = p.c === "TS" ? strip($("code").value) : $("code").value;
+          const f = new Function(
+            "console",
+            src +
+              "\n;return typeof " +
+              p.n +
+              "==='function'?" +
+              p.n +
+              ":undefined;",
+          )(con);
+          if (!f) throw new ReferenceError(t("nofn", p.n));
+          log(t("tests"), "mu");
+          let ok = 0;
+          for (let i = 0; i < p.ts.length; i++) {
+            const [a, e] = p.ts[i];
+            let r, er;
+            try {
+              r = await Promise.race([
+                Promise.resolve(f(...a)),
+                new Promise((_, j) =>
+                  setTimeout(() => j(new Error(t("timeout"))), 3000),
+                ),
+              ]);
+            } catch (x) {
+              er = x;
+            }
+            if (!er && eq(r, e)) {
+              ok++;
+              log(
+                "✅ Test " +
+                  (i + 1) +
+                  ": " +
+                  p.n +
+                  "(" +
+                  a.map(fmt).join(", ") +
+                  ") → " +
+                  fmt(r),
+                "ok",
+              );
+            } else
+              log(
+                "❌ Test " +
+                  (i + 1) +
+                  ": " +
+                  p.n +
+                  "(" +
+                  a.map(fmt).join(", ") +
+                  ")\n   " +
+                  t("exp") +
+                  ": " +
+                  fmt(e) +
+                  "\n   " +
+                  t("got") +
+                  ": " +
+                  (er ? er.name + ": " + er.message : fmt(r)),
+                "err",
+              );
+          }
+          log(
+            ok + "/" + p.ts.length + " " + t("passed"),
+            ok === p.ts.length ? "ok" : "err",
+          );
+          if (ok === p.ts.length && !S.solved[p.id]) {
+            S.solved[p.id] = 1;
+            S.xp += XPV[p.l];
+            S.day.c++;
+            save();
+            head();
+            renderList();
+            log(t("congrats") + " +" + XPV[p.l] + " XP", "ok");
+          }
+        } catch (e) {
+          log((e.name || "Error") + ": " + e.message, "err");
+        }
+      }
+      $("run").onclick = run;
+      $("rs").onclick = () => {
+        if (confirm(t("cfr"))) {
+          delete S.code[cur.id];
+          save();
+          load();
+        }
+      };
+      $("rall").onclick = () => {
+        if (confirm(t("cfa"))) {
+          S.code = {};
+          S.solved = {};
+          S.xp = 0;
+          S.day = { d: "", c: 0 };
+          save();
+          head();
+          load();
+        }
+      };
+      $("q").oninput = renderList;
+      $("fl").onchange = renderList;
+      const D = {
+        uz: {
+          xp: "XP:",
+          rank: "Daraja:",
+          today: "Bugun",
+          solved: "Yechilgan",
+          all: "Barcha",
+          l0: "Boshlang'ich",
+          l1: "O'rta",
+          l2: "Yuqori",
+          l3: "Senior & TS",
+          search: "Qidirish…",
+          rs: "↺ Kodni asl holiga qaytarish",
+          run: "▶ Tekshirish (Ctrl+Enter)",
+          rall: "Barcha progressni tozalash",
+          done: "✅ Yechilgan",
+          fn: "Funksiya",
+          ex: "Misol",
+          in: "Kirish",
+          outp: "Chiqish",
+          hint: "💡 Maslahat",
+          ph: "Kodni yozing va «▶ Tekshirish» tugmasini bosing — natija shu yerda chiqadi.",
+          nofn: "{0} nomli funksiya topilmadi",
+          tests: "— Testlar —",
+          timeout: "Vaqt tugadi (3s)",
+          exp: "Kutilgan",
+          got: "Sizniki",
+          passed: "test o'tdi",
+          congrats: "🎉 Tabriklaymiz!",
+          cfr: "Kod asl holiga qaytarilsinmi?",
+          cfa: "Barcha progress va kodlar o'chirilsinmi?",
+          r0: "Boshlovchi",
+          r1: "O'rta",
+          r2: "Mutaxassis",
+          r3: "Senior 🏆",
+          adm: "Admin panel",
+          pass: "Parol",
+          login: "Kirish",
+          wrong: "Noto'g'ri parol",
+          cancel: "Bekor qilish",
+          add: "Yangi misol qo'shish",
+          edit: "Tahrirlash",
+          save: "Saqlash",
+          newb: "+ Yangi",
+          ftitle: "Sarlavha (UZ)",
+          ftitle_en: "Sarlavha (EN, ixtiyoriy)",
+          fsig: "Funksiya imzosi: sum(a, b)",
+          fd: "Shart (UZ)",
+          fde: "Shart (EN, ixtiyoriy)",
+          fh: "Maslahat",
+          fts: "Testlar: [[[1,2],3],[[0,0],0]]",
+          bad: "Maydonlar yoki testlar noto'g'ri (kamida 1 ta [[argumentlar], kutilgan])",
+          cfd: "O'chirilsinmi?",
+          here: "⬇️ Kodingizni shu yerga yozing (funksiya ichiga)",
+          fhe: "Maslahat (EN, ixtiyoriy)",
+          reg: "Ro'yxatdan o'tish",
+          uname: "Ism",
+          short: "Ism kamida 2 ta, parol kamida 4 ta belgidan iborat bo'lsin",
+          exists: "Bunday ism band",
+          badlogin: "Ism yoki parol noto'g'ri",
+          lo: "Chiqish",
+          email: "Email",
+          forgot: "Parolni unutdingizmi?",
+          sent: "Tiklash havolasi emailingizga yuborildi",
+          chk: "Emailingizga tasdiqlash xati yuborildi, uni tasdiqlang",
+          lb: "🏆 Reyting",
+          newpw: "Yangi parolni kiriting",
+          setpw: "Parolni saqlash",
+          cfg: "Sozlanmagan: index.html boshidagi SB_URL va SB_KEY ni to'ldiring",
+          short6: "Ism (2+), email va parol (6+ belgi) kiriting",
+          dp: "Profilni o'chirish",
+          cdp: "Profil va barcha progress butunlay o'chirilsinmi?",
+          pubok: "✅ Hamma foydalanuvchilar uchun saqlandi",
+          pubno:
+            "⚠️ Faqat shu brauzerda saqlandi. Hamma uchun saqlash uchun server (ma'lumotlar bazasi) kerak",
+          write: "✍️ Kodingizni shu yerda yozing",
+          res: "📋 Natija (konsol va testlar)",
+        },
+        en: {
+          xp: "XP:",
+          rank: "Rank:",
+          today: "Today",
+          solved: "Solved",
+          all: "All",
+          l0: "Beginner",
+          l1: "Intermediate",
+          l2: "Advanced",
+          l3: "Senior & TS",
+          search: "Search…",
+          rs: "↺ Reset code",
+          run: "▶ Run / Check (Ctrl+Enter)",
+          rall: "Clear all progress",
+          done: "✅ Solved",
+          fn: "Function",
+          ex: "Example",
+          in: "Input",
+          outp: "Output",
+          hint: "💡 Hint",
+          ph: "Write your code, then press «▶ Run» — results will appear here.",
+          nofn: "Function {0} not found",
+          tests: "— Tests —",
+          timeout: "Timed out (3s)",
+          exp: "Expected",
+          got: "Yours",
+          passed: "tests passed",
+          congrats: "🎉 Congratulations!",
+          cfr: "Reset code to the starter version?",
+          cfa: "Delete all progress and saved code?",
+          r0: "Newbie",
+          r1: "Intermediate",
+          r2: "Expert",
+          r3: "Senior 🏆",
+          adm: "Admin panel",
+          pass: "Password",
+          login: "Log in",
+          wrong: "Wrong password",
+          cancel: "Cancel",
+          add: "Add new exercise",
+          edit: "Edit",
+          save: "Save",
+          newb: "+ New",
+          ftitle: "Title (UZ)",
+          ftitle_en: "Title (EN, optional)",
+          fsig: "Signature: sum(a, b)",
+          fd: "Description (UZ)",
+          fde: "Description (EN, optional)",
+          fh: "Hint",
+          fts: "Tests: [[[1,2],3],[[0,0],0]]",
+          bad: "Invalid fields or tests (need at least one [[args], expected])",
+          cfd: "Delete this exercise?",
+          here: "⬇️ Write your code here (inside the function)",
+          fhe: "Hint (EN, optional)",
+          reg: "Sign up",
+          uname: "Name",
+          short: "Name: 2+ characters, password: 4+ characters",
+          exists: "This name is taken",
+          badlogin: "Wrong name or password",
+          lo: "Log out",
+          email: "Email",
+          forgot: "Forgot password?",
+          sent: "A reset link was sent to your email",
+          chk: "A confirmation email was sent, please confirm it",
+          lb: "🏆 Leaderboard",
+          newpw: "Enter a new password",
+          setpw: "Save password",
+          cfg: "Not configured: fill in SB_URL and SB_KEY at the top of index.html",
+          short6: "Enter name (2+), email and password (6+ chars)",
+          dp: "Delete profile",
+          cdp: "Delete your profile and all progress permanently?",
+          pubok: "✅ Saved for all users",
+          pubno:
+            "⚠️ Saved in this browser only. Saving for everyone needs a server (database)",
+          write: "✍️ Write your code here",
+          res: "📋 Results (console & tests)",
+        },
+      };
+      const t = (k, a) => ((D[S.lang] || D.uz)[k] || k).replace("{0}", a);
+      const EN = {
+        1: [
+          "Sum of two numbers",
+          "Add two numbers and return the result.",
+          "Use the + operator.",
+        ],
+        2: [
+          "Even or odd",
+          "Return true if n is even, otherwise false.",
+          "n % 2 === 0",
+        ],
+        3: [
+          "Capitalize first letter",
+          "Turn the first letter of the word into uppercase.",
+          "s[0].toUpperCase() + s.slice(1)",
+        ],
+        4: [
+          "Largest number in array",
+          "Return the largest number in the array.",
+          "Math.max(...arr)",
+        ],
+        5: [
+          "Reverse a string",
+          "Return the string in reverse order.",
+          "split, reverse, join",
+        ],
+        6: ["Factorial", "Compute n! (0! = 1).", "Use a loop or recursion."],
+        7: [
+          "FizzBuzz",
+          "Return Fizz if divisible by 3, Buzz if by 5, FizzBuzz if by both, otherwise the number as a string.",
+          "Check 15 first.",
+        ],
+        8: [
+          "Count vowels",
+          "Return the number of vowels (a, e, i, o, u) in the string.",
+          "s.match(/[aeiou]/gi) || []",
+        ],
+        9: [
+          "Sum of an array",
+          "Return the sum of the array elements.",
+          "reduce((x, y) => x + y, 0)",
+        ],
+        10: [
+          "Palindrome",
+          "Return true if the string reads the same forwards and backwards.",
+          "Compare the string with its reverse.",
+        ],
+        11: [
+          "Fibonacci (recursion)",
+          "Return the n-th Fibonacci number (fib(0)=0, fib(1)=1).",
+          "fib(n-1) + fib(n-2)",
+        ],
+        12: [
+          "Closure: counter",
+          "Create a closure (makeCounter) with a count variable, call it k times and return the array of results.",
+          "The inner function remembers count.",
+        ],
+        13: [
+          "Anagram",
+          "Return true if two words consist of the same letters.",
+          "Sort the letters and compare.",
+        ],
+        14: [
+          "Count elements",
+          "Return how many times each element appears, as an object.",
+          "Build the object with reduce.",
+        ],
+        15: [
+          "Flatten an array",
+          "Turn a nested array into a single flat array.",
+          "Recursion or arr.flat(Infinity).",
+        ],
+        16: [
+          "Email check (Regex)",
+          "Check a simple email format with a regex (name@domain.zone).",
+          "Match text@text.text with no spaces.",
+        ],
+        17: [
+          "Days between (Date)",
+          "Return the number of days between two YYYY-MM-DD dates.",
+          "(new Date(b) - new Date(a)) / 864e5",
+        ],
+        18: [
+          "Binary search",
+          "Find the index of t in a sorted array, or -1 if missing.",
+          "lo, hi, mid: halve the range each step.",
+        ],
+        19: [
+          "Remove duplicates",
+          "Remove duplicate elements from the array (keep the order).",
+          "[...new Set(arr)]",
+        ],
+        20: [
+          "Two Sum",
+          "Return the indices [i, j] of the two elements whose sum is t.",
+          "Look for the needed pair in a Map.",
+        ],
+        21: [
+          "Promise: delay",
+          "Return a Promise that resolves with v after ms milliseconds.",
+          "new Promise(res => setTimeout(() => res(v), ms))",
+        ],
+        22: [
+          "Memoization (Fibonacci)",
+          "Write a fast Fibonacci for large n by caching results.",
+          "Store earlier results in a Map or object.",
+        ],
+        23: [
+          "Balanced brackets (Stack)",
+          "Return true if (), [], {} brackets are correctly nested.",
+          "Stack: push openers, pop on closers.",
+        ],
+        24: [
+          "Deep clone",
+          "Return a deep copy of the object.",
+          "Recursion: copy arrays and objects separately.",
+        ],
+        25: [
+          "Reverse a linked list",
+          "Build a linked list from the array, reverse it and return it as an array.",
+          "prev, cur, next pointers.",
+        ],
+        26: [
+          "Retry (async)",
+          "If async fn throws, retry up to n times and return the result.",
+          "Loop with try/catch and await.",
+        ],
+        27: [
+          "Pipe (function chain)",
+          "Pass x through the list of functions from left to right.",
+          "fns.reduce((v, f) => f(v), x)",
+        ],
+        28: [
+          "Chunk an array",
+          "Split the array into smaller arrays of length n.",
+          "Loop with slice(i, i + n).",
+        ],
+        29: [
+          "EventEmitter (once)",
+          "Build an EventEmitter with on/once/emit/off. Return how many times a handler registered with once runs when event x is emitted the given number of times.",
+          "once: call off after the first run.",
+        ],
+        30: [
+          "Promise.all polyfill",
+          "Write Promise.all yourself: return the array of values (keep the order).",
+          "Wrap each item in Promise.resolve and keep a counter.",
+        ],
+        31: [
+          "LRU Cache",
+          "Build an LRU cache with capacity cap. ops: [put,k,v] or [get,k]. Return all get results (-1 if missing).",
+          "Map keeps insertion order: delete + set.",
+        ],
+        32: [
+          "Flatten object keys",
+          "Turn a nested object into a flat object with a.b.c style keys.",
+          "Recursion + prefix.",
+        ],
+        33: [
+          "TS Generics: first element",
+          "Generic function: return the first element of the array or undefined.",
+          "arr[0]",
+        ],
+        34: [
+          "TS Type Guard",
+          "Write a type guard that returns true if x is a string.",
+          "typeof x === string",
+        ],
+        35: [
+          "TS: Pick (Utility Types)",
+          "Return a new object with only the keys listed in keys.",
+          "for (const k of keys) ...",
+        ],
+        36: [
+          "TS: groupBy",
+          "Group the array of objects by the value of key.",
+          "Push each item into res[String(item[key])].",
+        ],
+      };
+      const pt = (p) =>
+          S.lang === "en" ? p.te || (EN[p.id] || [])[0] || p.t : p.t,
+        pd = (p) =>
+          S.lang === "en" ? p.de || (EN[p.id] || [])[1] || p.d : p.d,
+        pH = (p) =>
+          S.lang === "en" ? p.he || (EN[p.id] || [])[2] || p.h : p.h;
+      const starter = (c, sig) => {
+        const n = sig.split(/[(<]/)[0].trim();
+        return (
+          "function " +
+          sig +
+          " {\n  // " +
+          t("here") +
+          "\n  \n}\n" +
+          (c == "JS" ? "\nconsole.log(" + n + "());" : "")
+        );
+      };
+      function ser(v) {
+        return typeof v === "function"
+          ? v.toString()
+          : Array.isArray(v)
+            ? "[" + v.map(ser).join(",") + "]"
+            : v && typeof v === "object"
+              ? "{" +
+                Object.entries(v)
+                  .map(([k, x]) => JSON.stringify(k) + ":" + ser(x))
+                  .join(",") +
+                "}"
+              : v === undefined
+                ? "undefined"
+                : JSON.stringify(v);
+      }
+      function mk(o) {
+        let ts;
+        try {
+          ts = new Function("return " + o.tsrc)();
+        } catch (e) {
+          ts = [];
+        }
+        return {
+          ...o,
+          ts,
+          n: o.sig.split(/[(<]/)[0].trim(),
+          s: starter(o.c, o.sig),
+        };
+      }
+      function all() {
+        return [
+          ...P.filter((p) => !SH.del.includes(p.id)).map((p) =>
+            SH.ed[p.id] ? mk(SH.ed[p.id]) : p,
+          ),
+          ...SH.add.map(mk),
+        ];
+      }
+      function refresh() {
+        LIST = all();
+        cur = LIST.find((x) => cur && x.id === cur.id) || LIST[0];
+      }
+      function load() {
+        const p = cur;
+        if (!p) {
+          $("desc").textContent = "—";
+          $("ttl").textContent = "";
+          $("code").value = "";
+          lines();
+          return renderList();
+        }
+        $("ttl").textContent = p.id + ". " + pt(p) + " [" + p.c + "]";
+        const x = p.ts[0] || [[], ""];
+        $("desc").innerHTML =
+          '<h2></h2><span class="lv l' +
+          p.l +
+          '">' +
+          t("l" + p.l) +
+          " · +" +
+          XPV[p.l] +
+          ' XP</span> <span class="sol">' +
+          (S.solved[p.id] ? t("done") : "") +
+          '</span><p></p><div class="ex"></div><details><summary></summary><p></p></details>';
+        const q = $("desc").children;
+        q[0].textContent = pt(p);
+        q[3].textContent = pd(p);
+        q[4].textContent =
+          t("fn") +
+          ": " +
+          p.n +
+          "\n" +
+          t("ex") +
+          ":\n  " +
+          t("in") +
+          ": " +
+          x[0].map(fmt).join(", ") +
+          "\n  " +
+          t("outp") +
+          ": " +
+          fmt(x[1]);
+        q[5].children[0].textContent = t("hint");
+        q[5].children[1].textContent = pH(p);
+        $("code").value = S.code[p.id] ?? starter(p.c, p.sig);
+        lines();
+        $("out").innerHTML = "";
+        const d = document.createElement("div");
+        d.className = "mu";
+        d.textContent = t("ph");
+        $("out").appendChild(d);
+        renderList();
+      }
+      function applyLang() {
+        document.documentElement.lang = S.lang;
+        document
+          .querySelectorAll("[data-i]")
+          .forEach((e) => (e.textContent = t(e.dataset.i)));
+        document
+          .querySelectorAll("[data-p]")
+          .forEach((e) => (e.placeholder = t(e.dataset.p)));
+        $("lg").textContent = S.lang === "uz" ? "EN" : "UZ";
+        $("th").textContent = S.theme === "dark" ? "☀️" : "🌙";
+      }
+      $("lg").onclick = () => {
+        S.lang = S.lang === "uz" ? "en" : "uz";
+        save();
+        applyLang();
+        head();
+        load();
+      };
+      $("th").onclick = () => {
+        S.theme = S.theme === "dark" ? "light" : "dark";
+        save();
+        document.documentElement.dataset.theme = S.theme;
+        applyLang();
+      };
+      function modal(h) {
+        let m = $("md");
+        if (!m) {
+          m = document.createElement("div");
+          m.id = "md";
+          document.body.appendChild(m);
+        }
+        m.className = "on";
+        m.innerHTML = '<div class="box">' + h + "</div>";
+        return m;
+      }
+      function closeM() {
+        const m = $("md");
+        if (m) m.className = "";
+      }
+      function adminUI(e) {
+        const L = all();
+        let h =
+          "<h3>" + t("adm") + '<button id="ax">✕</button></h3><div class="al">';
+        L.forEach((p) => {
+          h +=
+            '<div class="ar"><span class="mu">' +
+            p.id +
+            '</span><span class="at" data-id="' +
+            p.id +
+            '"></span><button data-e="' +
+            p.id +
+            '">✎</button><button class="dn" data-d="' +
+            p.id +
+            '">🗑</button></div>';
+        });
+        h +=
+          "</div><h4>" +
+          (e ? t("edit") + " #" + e.id : t("add")) +
+          '</h4><div class="fm"><input id="f_t" placeholder="' +
+          t("ftitle") +
+          '"><input id="f_te" placeholder="' +
+          t("ftitle_en") +
+          '"><select id="f_l">' +
+          [0, 1, 2, 3]
+            .map((i) => '<option value="' + i + '">' + t("l" + i) + "</option>")
+            .join("") +
+          '</select><select id="f_c"><option>JS</option><option>TS</option></select><input id="f_s" placeholder="' +
+          t("fsig") +
+          '"><textarea class="fa" id="f_d" placeholder="' +
+          t("fd") +
+          '"></textarea><textarea class="fa" id="f_de" placeholder="' +
+          t("fde") +
+          '"></textarea><input id="f_h" placeholder="' +
+          t("fh") +
+          '"><input id="f_he" placeholder="' +
+          t("fhe") +
+          '"><textarea class="fa" id="f_ts" placeholder="' +
+          t("fts") +
+          '"></textarea><p id="fe" class="err"></p><div><button class="pr" id="fs">' +
+          t("save") +
+          '</button> <button id="fn">' +
+          t("newb") +
+          "</button></div></div>";
+        const m = modal(h);
+        m.querySelectorAll(".at").forEach((s) => {
+          s.textContent = pt(L.find((x) => x.id == s.dataset.id));
+        });
+        m.querySelectorAll("[data-e]").forEach(
+          (b) =>
+            (b.onclick = () => adminUI(L.find((x) => x.id == b.dataset.e))),
+        );
+        m.querySelectorAll("[data-d]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              if (!confirm(t("cfd"))) return;
+              const id = +b.dataset.d;
+              if (P.some((p) => p.id === id)) {
+                SH.del.push(id);
+                delete SH.ed[id];
+              } else SH.add = SH.add.filter((a) => a.id !== id);
+              save();
+              refresh();
+              head();
+              load();
+              adminUI();
+              pubMsg();
+            }),
+        );
+        $("ax").onclick = closeM;
+        $("fn").onclick = () => adminUI();
+        if (e) {
+          $("f_t").value = e.t;
+          $("f_te").value = e.te || "";
+          $("f_l").value = e.l;
+          $("f_c").value = e.c;
+          $("f_s").value = e.sig;
+          $("f_d").value = e.d;
+          $("f_de").value = e.de || "";
+          $("f_h").value = e.h;
+          $("f_he").value = e.he || "";
+          $("f_ts").value = e.tsrc || ser(e.ts);
+        }
+        $("fs").onclick = () => {
+          const o = {
+            l: +$("f_l").value,
+            c: $("f_c").value,
+            t: $("f_t").value.trim(),
+            te: $("f_te").value.trim(),
+            sig: $("f_s").value.trim(),
+            d: $("f_d").value.trim(),
+            de: $("f_de").value.trim(),
+            h: $("f_h").value.trim(),
+            he: $("f_he").value.trim(),
+            tsrc: $("f_ts").value.trim(),
+          };
+          let ts;
+          try {
+            ts = new Function("return " + o.tsrc)();
+          } catch (x) {
+            return ($("fe").textContent = t("bad"));
+          }
+          if (
+            !o.t ||
+            !/^\w+\s*[(<]/.test(o.sig) ||
+            !Array.isArray(ts) ||
+            !ts.length ||
+            !ts.every(
+              (a) => Array.isArray(a) && Array.isArray(a[0]) && a.length >= 2,
+            )
+          )
+            return ($("fe").textContent = t("bad"));
+          if (e) {
+            o.id = e.id;
+            if (P.some((p) => p.id === e.id)) SH.ed[e.id] = o;
+            else {
+              const i = SH.add.findIndex((a) => a.id === e.id);
+              SH.add[i] = o;
+            }
+          } else {
+            o.id = Math.max(1000, ...SH.add.map((a) => a.id + 1));
+            SH.add.push(o);
+            e = { id: o.id };
+          }
+          save();
+          refresh();
+          cur = LIST.find((x) => x.id === o.id) || cur;
+          head();
+          load();
+          adminUI(LIST.find((x) => x.id === o.id));
+          pubMsg();
+        };
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") {
+          e.preventDefault();
+          askPw();
+        }
+      });
+      let dc = 0,
+        dt;
+      $("dot").onclick = () => {
+        dc++;
+        clearTimeout(dt);
+        dt = setTimeout(() => (dc = 0), 1500);
+        if (dc >= 3) {
+          dc = 0;
+          askPw();
+        }
+      };
+      const CFG_OK = !SB_URL.includes("PASTE") && !SB_KEY.includes("PASTE");
+      let REC = /type=recovery/.test(location.hash);
+      const sb = CFG_OK ? supabase.createClient(SB_URL, SB_KEY) : null;
+      let st;
+      function sched() {
+        clearTimeout(st);
+        st = setTimeout(sync, 800);
+      }
+      async function sync() {
+        if (!ME) return;
+        await sb
+          .from("progress")
+          .upsert({ user_id: ME, code: S.code, solved: S.solved, day: S.day });
+        await sb
+          .from("profiles")
+          .update({ xp: S.xp, solved_n: Object.keys(S.solved).length })
+          .eq("id", ME);
+      }
+      const pubMsg = async () => {
+        const { error } = await sb
+          .from("site")
+          .update({ data: SH })
+          .eq("id", 1);
+        const m = $("fe");
+        if (m) {
+          m.className = error ? "err" : "ok";
+          m.textContent = error ? error.message : t("pubok");
+        }
+      };
+      async function loadSite() {
+        try {
+          const { data } = await sb
+            .from("site")
+            .select("data")
+            .eq("id", 1)
+            .single();
+          if (data && data.data)
+            SH = {
+              add: data.data.add || [],
+              ed: data.data.ed || {},
+              del: data.data.del || [],
+            };
+        } catch (e) {}
+        refresh();
+      }
+      function askPw() {
+        if (ISADM) adminUI();
+      }
+      async function enter(u) {
+        ME = u.id;
+        const [a, b] = await Promise.all([
+          sb
+            .from("profiles")
+            .select("name,xp,is_admin")
+            .eq("id", ME)
+            .maybeSingle(),
+          sb
+            .from("progress")
+            .select("code,solved,day")
+            .eq("user_id", ME)
+            .maybeSingle(),
+        ]);
+        const pr = a.data || {},
+          pg = b.data || {};
+        S.code = pg.code || {};
+        S.solved = pg.solved || {};
+        S.day = pg.day && pg.day.d !== undefined ? pg.day : { d: "", c: 0 };
+        S.xp = pr.xp || 0;
+        ISADM = !!pr.is_admin;
+        $("me").textContent =
+          "👤 " + (pr.name || u.email) + (ISADM ? " ⭐" : "");
+        const x = $("au");
+        if (x) x.remove();
+        await loadSite();
+        applyLang();
+        head();
+        load();
+      }
+      function authUI(m) {
+        m = m || "in";
+        let a = $("au");
+        if (!a) {
+          a = document.createElement("div");
+          a.id = "au";
+          document.body.appendChild(a);
+        }
+        a.innerHTML =
+          '<div class="box"><h3>KodMashq <button id="al"></button></h3><div class="tabs"><button id="t1"></button><button id="t2"></button></div><div class="fm" style="margin-top:10px"><p id="a_h" class="mu"></p><input id="a_n"><input id="a_m" type="email" autocomplete="email"><input id="a_p" type="password" autocomplete="current-password"><p id="a_e"></p><button class="pr" id="a_g"></button><button id="a_f"></button></div></div>';
+        const g = (i) => $(i);
+        g("t1").textContent = t("login");
+        g("t2").textContent = t("reg");
+        g("a_n").placeholder = t("uname");
+        g("a_m").placeholder = t("email");
+        g("a_p").placeholder = t("pass");
+        g("a_g").textContent =
+          m === "up"
+            ? t("reg")
+            : m === "reset"
+              ? t("forgot")
+              : m === "new"
+                ? t("setpw")
+                : t("login");
+        g("a_f").textContent = t("forgot");
+        if (m !== "up") g("a_n").hidden = true;
+        if (m === "reset" || m === "new") g("t1").parentNode.hidden = true;
+        if (m === "new") g("a_m").hidden = true;
+        if (m === "reset") g("a_p").hidden = true;
+        if (m !== "in") g("a_f").hidden = true;
+        g("a_h").textContent = m === "new" ? t("newpw") : "";
+        if (!CFG_OK) {
+          g("a_e").textContent = t("cfg");
+          g("a_e").className = "err";
+        }
+        (m === "up" ? g("t2") : g("t1")).className = "pr";
+        g("t1").onclick = () => authUI("in");
+        g("t2").onclick = () => authUI("up");
+        g("a_f").onclick = () => authUI("reset");
+        g("al").textContent = S.lang === "uz" ? "EN" : "UZ";
+        g("al").onclick = () => {
+          S.lang = S.lang === "uz" ? "en" : "uz";
+          save();
+          applyLang();
+          authUI(m);
+        };
+        g("a_p").onkeydown = (e) => {
+          if (e.key === "Enter") g("a_g").click();
+        };
+        g("a_g").onclick = async () => {
+          if (!CFG_OK) return;
+          const n = g("a_n").value.trim(),
+            em = g("a_m").value.trim(),
+            p = g("a_p").value,
+            e = g("a_e");
+          const err = (k, ok) => {
+            e.className = ok ? "ok" : "err";
+            e.textContent = k;
+          };
+          let r;
+          if (m === "up") {
+            if (n.length < 2 || p.length < 6 || !em) return err(t("short6"));
+            r = await sb.auth.signUp({
+              email: em,
+              password: p,
+              options: { data: { name: n } },
+            });
+            if (!r.error && !r.data.session) return err(t("chk"), 1);
+          } else if (m === "in")
+            r = await sb.auth.signInWithPassword({ email: em, password: p });
+          else if (m === "reset") {
+            r = await sb.auth.resetPasswordForEmail(em, {
+              redirectTo: location.origin + location.pathname,
+            });
+            if (!r.error) return err(t("sent"), 1);
+          } else {
+            if (p.length < 6) return err(t("short6"));
+            r = await sb.auth.updateUser({ password: p });
+            if (!r.error) {
+              REC = false;
+              location.hash = "";
+              const { data: d } = await sb.auth.getUser();
+              return enter(d.user);
+            }
+          }
+          if (r && r.error) err(m === "in" ? t("badlogin") : r.error.message);
+        };
+        g(m === "up" ? "a_n" : "a_m").focus();
+      }
+      function init() {
+        document.documentElement.dataset.theme = S.theme;
+        applyLang();
+        refresh();
+        head();
+        load();
+        $("lbb").onclick = async () => {
+          if (!sb) return;
+          const { data } = await sb
+            .from("profiles")
+            .select("name,xp,solved_n")
+            .order("xp", { ascending: false })
+            .limit(20);
+          const L = data || [];
+          let h = "<h3>" + t("lb") + '<button id="lx">✕</button></h3>';
+          L.forEach(
+            (r, i) =>
+              (h +=
+                '<div class="ar"><span class="mu">' +
+                (i + 1) +
+                '</span><span class="at" data-r="' +
+                i +
+                '"></span><b>' +
+                (+r.xp || 0) +
+                ' XP</b><span class="mu">✓' +
+                (+r.solved_n || 0) +
+                "</span></div>"),
+          );
+          const m = modal(h);
+          m.querySelectorAll(".at").forEach(
+            (s) => (s.textContent = L[s.dataset.r].name),
+          );
+          $("lx").onclick = closeM;
+        };
+        $("lo").onclick = () => {
+          if (sb) sb.auth.signOut();
+        };
+        $("dp").onclick = async () => {
+          if (!ME || !confirm(t("cdp"))) return;
+          await sb.rpc("delete_me");
+          await sb.auth.signOut({ scope: "local" });
+        };
+        if (!sb) return authUI("in");
+        loadSite();
+        sb.auth.onAuthStateChange((ev, ses) => {
+          setTimeout(() => {
+            if (ev === "PASSWORD_RECOVERY" || (REC && ses)) authUI("new");
+            else if (ev === "SIGNED_OUT") {
+              ME = null;
+              ISADM = false;
+              S.code = {};
+              S.solved = {};
+              S.xp = 0;
+              $("me").textContent = "";
+              head();
+              load();
+              authUI("in");
+            } else if (
+              ses &&
+              (ev === "INITIAL_SESSION" || ev === "SIGNED_IN")
+            ) {
+              if (ME !== ses.user.id) enter(ses.user);
+            } else if (!ses && ev === "INITIAL_SESSION") authUI("in");
+          }, 0);
+        });
+      }
+      init();
+    </script>
+  </body>
+</html>
