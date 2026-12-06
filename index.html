@@ -1439,6 +1439,7 @@ const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
           exists: "Bunday ism band",
           badlogin: "Ism yoki parol noto'g'ri",
           lo: "Chiqish",
+          hintnew: "Yangi ism bilan kirsangiz, profil avtomatik ochiladi",
           email: "Email",
           forgot: "Parolni unutdingizmi?",
           sent: "Tiklash havolasi emailingizga yuborildi",
@@ -1447,7 +1448,9 @@ const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
           newpw: "Yangi parolni kiriting",
           setpw: "Parolni saqlash",
           cfg: "Sozlanmagan: index.html boshidagi SB_URL va SB_KEY ni to'ldiring",
-          short6: "Ism (2+), email va parol (6+ belgi) kiriting",
+          short6: "Ism (2–30 belgi) va parol (6+ belgi) kiriting",
+          noconf:
+            "Supabase da Confirm email o'chirilmagan (qo'llanmaga qarang)",
           dp: "Profilni o'chirish",
           cdp: "Profil va barcha progress butunlay o'chirilsinmi?",
           pubok: "✅ Hamma foydalanuvchilar uchun saqlandi",
@@ -1516,6 +1519,8 @@ const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
           exists: "This name is taken",
           badlogin: "Wrong name or password",
           lo: "Log out",
+          hintnew:
+            "Signing in with a new name creates your profile automatically",
           email: "Email",
           forgot: "Forgot password?",
           sent: "A reset link was sent to your email",
@@ -1524,7 +1529,8 @@ const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
           newpw: "Enter a new password",
           setpw: "Save password",
           cfg: "Not configured: fill in SB_URL and SB_KEY at the top of index.html",
-          short6: "Enter name (2+), email and password (6+ chars)",
+          short6: "Enter a name (2–30 chars) and a password (6+ chars)",
+          noconf: "Confirm email is still on in Supabase (see the guide)",
           dp: "Delete profile",
           cdp: "Delete your profile and all progress permanently?",
           pubok: "✅ Saved for all users",
@@ -2010,7 +2016,6 @@ const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
         }
       };
       const CFG_OK = !SB_URL.includes("PASTE") && !SB_KEY.includes("PASTE");
-      let REC = /type=recovery/.test(location.hash);
       const sb = CFG_OK ? supabase.createClient(SB_URL, SB_KEY) : null;
       let st;
       function sched() {
@@ -2057,6 +2062,20 @@ const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
       function askPw() {
         if (ISADM) adminUI();
       }
+      async function uemail(n) {
+        const b = await crypto.subtle.digest(
+          "SHA-256",
+          new TextEncoder().encode(n.toLowerCase()),
+        );
+        return (
+          "u" +
+          [...new Uint8Array(b)]
+            .slice(0, 20)
+            .map((x) => x.toString(16).padStart(2, "0"))
+            .join("") +
+          "@kodmashq.app"
+        );
+      }
       async function enter(u) {
         ME = u.id;
         const [a, b] = await Promise.all([
@@ -2079,7 +2098,9 @@ const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
         S.xp = pr.xp || 0;
         ISADM = !!pr.is_admin;
         $("me").textContent =
-          "👤 " + (pr.name || u.email) + (ISADM ? " ⭐" : "");
+          "👤 " +
+          (pr.name || (u.user_metadata && u.user_metadata.name) || "") +
+          (ISADM ? " ⭐" : "");
         const x = $("au");
         if (x) x.remove();
         await loadSite();
@@ -2087,8 +2108,7 @@ const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
         head();
         load();
       }
-      function authUI(m) {
-        m = m || "in";
+      function authUI() {
         let a = $("au");
         if (!a) {
           a = document.createElement("div");
@@ -2096,42 +2116,19 @@ const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
           document.body.appendChild(a);
         }
         a.innerHTML =
-          '<div class="box"><h3>KodMashq <button id="al"></button></h3><div class="tabs"><button id="t1"></button><button id="t2"></button></div><div class="fm" style="margin-top:10px"><p id="a_h" class="mu"></p><input id="a_n"><input id="a_m" type="email" autocomplete="email"><input id="a_p" type="password" autocomplete="current-password"><p id="a_e"></p><button class="pr" id="a_g"></button><button id="a_f"></button></div></div>';
+          '<div class="box"><h3>KodMashq <button id="al"></button></h3><div class="fm"><input id="a_n" autocomplete="username" maxlength="30"><input id="a_p" type="password" autocomplete="current-password"><p id="a_e" class="err"></p><button class="pr" id="a_g"></button><p class="mu" id="a_h" style="font-size:12px;margin:0"></p></div></div>';
         const g = (i) => $(i);
-        g("t1").textContent = t("login");
-        g("t2").textContent = t("reg");
         g("a_n").placeholder = t("uname");
-        g("a_m").placeholder = t("email");
         g("a_p").placeholder = t("pass");
-        g("a_g").textContent =
-          m === "up"
-            ? t("reg")
-            : m === "reset"
-              ? t("forgot")
-              : m === "new"
-                ? t("setpw")
-                : t("login");
-        g("a_f").textContent = t("forgot");
-        if (m !== "up") g("a_n").hidden = true;
-        if (m === "reset" || m === "new") g("t1").parentNode.hidden = true;
-        if (m === "new") g("a_m").hidden = true;
-        if (m === "reset") g("a_p").hidden = true;
-        if (m !== "in") g("a_f").hidden = true;
-        g("a_h").textContent = m === "new" ? t("newpw") : "";
-        if (!CFG_OK) {
-          g("a_e").textContent = t("cfg");
-          g("a_e").className = "err";
-        }
-        (m === "up" ? g("t2") : g("t1")).className = "pr";
-        g("t1").onclick = () => authUI("in");
-        g("t2").onclick = () => authUI("up");
-        g("a_f").onclick = () => authUI("reset");
+        g("a_g").textContent = t("login");
+        g("a_h").textContent = t("hintnew");
+        if (!CFG_OK) g("a_e").textContent = t("cfg");
         g("al").textContent = S.lang === "uz" ? "EN" : "UZ";
         g("al").onclick = () => {
           S.lang = S.lang === "uz" ? "en" : "uz";
           save();
           applyLang();
-          authUI(m);
+          authUI();
         };
         g("a_p").onkeydown = (e) => {
           if (e.key === "Enter") g("a_g").click();
@@ -2139,42 +2136,29 @@ const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
         g("a_g").onclick = async () => {
           if (!CFG_OK) return;
           const n = g("a_n").value.trim(),
-            em = g("a_m").value.trim(),
             p = g("a_p").value,
             e = g("a_e");
-          const err = (k, ok) => {
-            e.className = ok ? "ok" : "err";
-            e.textContent = k;
-          };
-          let r;
-          if (m === "up") {
-            if (n.length < 2 || p.length < 6 || !em) return err(t("short6"));
+          e.textContent = "";
+          if (n.length < 2 || p.length < 6) {
+            e.textContent = t("short6");
+            return;
+          }
+          const em = await uemail(n);
+          let r = await sb.auth.signInWithPassword({ email: em, password: p });
+          if (r.error) {
             r = await sb.auth.signUp({
               email: em,
               password: p,
               options: { data: { name: n } },
             });
-            if (!r.error && !r.data.session) return err(t("chk"), 1);
-          } else if (m === "in")
-            r = await sb.auth.signInWithPassword({ email: em, password: p });
-          else if (m === "reset") {
-            r = await sb.auth.resetPasswordForEmail(em, {
-              redirectTo: location.origin + location.pathname,
-            });
-            if (!r.error) return err(t("sent"), 1);
-          } else {
-            if (p.length < 6) return err(t("short6"));
-            r = await sb.auth.updateUser({ password: p });
-            if (!r.error) {
-              REC = false;
-              location.hash = "";
-              const { data: d } = await sb.auth.getUser();
-              return enter(d.user);
-            }
+            if (r.error)
+              e.textContent = /already|registered/i.test(r.error.message)
+                ? t("badlogin")
+                : r.error.message;
+            else if (!r.data.session) e.textContent = t("noconf");
           }
-          if (r && r.error) err(m === "in" ? t("badlogin") : r.error.message);
         };
-        g(m === "up" ? "a_n" : "a_m").focus();
+        g("a_n").focus();
       }
       function init() {
         document.documentElement.dataset.theme = S.theme;
@@ -2183,7 +2167,7 @@ const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
         head();
         load();
         $("lbb").onclick = async () => {
-          if (!sb) return;
+          if (!sb || !ME) return;
           const { data } = await sb
             .from("profiles")
             .select("name,xp,solved_n")
@@ -2218,12 +2202,11 @@ const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
           await sb.rpc("delete_me");
           await sb.auth.signOut({ scope: "local" });
         };
-        if (!sb) return authUI("in");
+        if (!sb) return authUI();
         loadSite();
         sb.auth.onAuthStateChange((ev, ses) => {
           setTimeout(() => {
-            if (ev === "PASSWORD_RECOVERY" || (REC && ses)) authUI("new");
-            else if (ev === "SIGNED_OUT") {
+            if (ev === "SIGNED_OUT") {
               ME = null;
               ISADM = false;
               S.code = {};
@@ -2232,13 +2215,13 @@ const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
               $("me").textContent = "";
               head();
               load();
-              authUI("in");
+              authUI();
             } else if (
               ses &&
               (ev === "INITIAL_SESSION" || ev === "SIGNED_IN")
             ) {
               if (ME !== ses.user.id) enter(ses.user);
-            } else if (!ses && ev === "INITIAL_SESSION") authUI("in");
+            } else if (!ses && ev === "INITIAL_SESSION") authUI();
           }, 0);
         });
       }
