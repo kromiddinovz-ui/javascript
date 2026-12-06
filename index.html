@@ -410,14 +410,18 @@
       }
       #dot {
         position: fixed;
-        left: 6px;
-        bottom: 6px;
-        width: 14px;
-        height: 14px;
-        border-radius: 50%;
-        opacity: 0.04;
+        left: 0;
+        bottom: env(safe-area-inset-bottom, 0px);
+        width: 56px;
+        height: 56px;
+        opacity: 0.02;
         z-index: 5;
         background: var(--m);
+      }
+      .logo {
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
       }
       @media (max-width: 860px) {
         .app {
@@ -475,8 +479,9 @@
         ><span data-i="rank"></span><b id="rank"></b><b id="day"></b
         ><i id="db"></i><span data-i="today"></span
       ></span>
-      <span id="me"></span><button id="lbb" data-i="lb"></button
-      ><button id="lg"></button><button id="th"></button>
+      <span id="me"></span><button id="adm" data-i="adm" hidden></button
+      ><button id="lbb" data-i="lb"></button><button id="lg"></button
+      ><button id="th"></button>
     </header>
     <div class="app">
       <aside>
@@ -520,8 +525,8 @@
     <div id="dot"></div>
     <script>
       // ====== SUPABASE SOZLAMASI: o'zingizning qiymatlaringizni qo'ying ======
-const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
-  SB_KEY = "sb_publishable_CceSM_0HRxoNg4Ps-zozsA_WIlhvgb-";
+      const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
+        SB_KEY = "sb_publishable_CceSM_0HRxoNg4Ps-zozsA_WIlhvgb-";
       let SH = { add: [], ed: {}, del: [] },
         ISADM = false;
       const LV = ["Boshlang'ich", "O'rta", "Yuqori", "Senior"],
@@ -2097,6 +2102,7 @@ const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
         S.day = pg.day && pg.day.d !== undefined ? pg.day : { d: "", c: 0 };
         S.xp = pr.xp || 0;
         ISADM = !!pr.is_admin;
+        $("adm").hidden = !ISADM;
         $("me").textContent =
           "👤 " +
           (pr.name || (u.user_metadata && u.user_metadata.name) || "") +
@@ -2194,8 +2200,20 @@ const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
           );
           $("lx").onclick = closeM;
         };
+        $("adm").onclick = () => askPw();
         $("lo").onclick = () => {
           if (sb) sb.auth.signOut();
+        };
+        let lc = 0,
+          lt;
+        document.querySelector(".logo").onclick = () => {
+          lc++;
+          clearTimeout(lt);
+          lt = setTimeout(() => (lc = 0), 2000);
+          if (lc >= 5) {
+            lc = 0;
+            askPw();
+          }
         };
         $("dp").onclick = async () => {
           if (!ME || !confirm(t("cdp"))) return;
@@ -2209,6 +2227,7 @@ const SB_URL = "https://jqwdpwnpakshmetgmabp.supabase.co",
             if (ev === "SIGNED_OUT") {
               ME = null;
               ISADM = false;
+              $("adm").hidden = true;
               S.code = {};
               S.solved = {};
               S.xp = 0;
